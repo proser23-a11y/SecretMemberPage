@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join Glamour - Luxury Fashion Club</title>
+    <style>
+        :root[data-theme="light"] {
+            --bg-primary: #e3f2fd;
+            --bg-secondary: #bbdefb;
+            --text-primary: #0d47a1;
+            --text-secondary: #1565c0;
+            --text-tertiary: #42a5f5;
+            --border-color: #90caf9;
+            --input-bg: #c5e1ff;
+            --card-shadow: 0 5px 20px rgba(13, 71, 161, 0.15);
+            --error-text: #c62828;
+            --success-text: #00796b;
+        }
+
+        :root[data-theme="dark"] {
+            --bg-primary: #0a1929;
+            --bg-secondary: #132f4c;
+            --text-primary: #e3f2fd;
+            --text-secondary: #90caf9;
+            --text-tertiary: #64b5f6;
+            --border-color: #1e3a8a;
+            --input-bg: #1565c0;
+            --card-shadow: 0 20px 60px rgba(10, 25, 41, 0.7);
+            --error-text: #ef9a9a;
+            --success-text: #80cbc4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Palatino Linotype', 'Times New Roman', serif;
+            background: var(--bg-primary);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-primary);
+            padding: 20px;
+            transition: background 0.3s ease;
+            font-size: 16px;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #4f46e5;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+            z-index: 1000;
+        }
+
+        .theme-toggle:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(79, 70, 229, 0.4);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 400px;
+            background: var(--bg-primary);
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+            padding: 40px;
+            border: 1px solid var(--border-color);
+            transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        h1 {
+            color: var(--text-primary);
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background: var(--input-bg);
+            color: var(--text-primary);
+            font-family: inherit;
+        }
+
+        input::placeholder {
+            color: var(--text-tertiary);
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #4f46e5;
+            background: var(--bg-secondary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-family: inherit;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(79, 70, 229, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .toggle-link {
+            text-align: center;
+            margin-top: 20px;
+            color: var(--text-tertiary);
+            font-size: 13px;
+        }
+
+        .toggle-link a {
+            color: #4f46e5;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        .toggle-link a:hover {
+            color: #7c3aed;
+        }
+
+        .error-message {
+            background-color: rgba(239, 68, 68, 0.1);
+            color: var(--error-text);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+            border: 1px solid var(--border-color);
+            font-size: 13px;
+        }
+
+        .success-message {
+            background-color: rgba(34, 197, 94, 0.1);
+            color: var(--success-text);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+            border: 1px solid var(--border-color);
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">🌙 Dark Mode</button>
+    
+    <div class="container">
+        <h1>💎 Join Gucci Elite</h1>
+        <div class="error-message" id="signupError"></div>
+        <div class="success-message" id="signupSuccess"></div>
+        <form id="signupForm">
+            <div class="form-group">
+                <label for="signupUsername">Username:</label>
+                <input type="text" id="signupUsername" name="username" placeholder="Choose a username" required minlength="3">
+            </div>
+            <div class="form-group">
+                <label for="signupEmail">Email:</label>
+                <input type="email" id="signupEmail" name="email" placeholder="Enter your email" required>
+            </div>
+            <div class="form-group">
+                <label for="signupPassword">Password:</label>
+                <input type="password" id="signupPassword" name="password" placeholder="At least 6 characters" required minlength="6">
+            </div>
+            <div class="form-group">
+                <label for="signupConfirm">Confirm Password:</label>
+                <input type="password" id="signupConfirm" name="confirm" placeholder="Confirm your password" required minlength="6">
+            </div>
+            <button type="submit">Join the Club</button>
+        </form>
+        <div class="toggle-link">
+            Already a fashionista? <a href="index.html">Login</a>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize theme on page load
+        window.addEventListener('load', function() {
+            initializeTheme();
+            initializeUsers();
+        });
+
+        // Show error message
+        function showError(message) {
+            const errorElement = document.getElementById('signupError');
+            errorElement.textContent = message;
+            errorElement.style.display = 'block';
+        }
+
+        // Show success message
+        function showSuccess(message) {
+            const successElement = document.getElementById('signupSuccess');
+            successElement.textContent = message;
+            successElement.style.display = 'block';
+        }
+
+        // Sign-up form handler
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('signupUsername').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            const confirm = document.getElementById('signupConfirm').value;
+
+            // Validation
+            if (password !== confirm) {
+                showError('❌ Passwords do not match');
+                return;
+            }
+
+            const users = JSON.parse(localStorage.getItem('users'));
+            
+            if (users[username]) {
+                showError('❌ Username already exists');
+                return;
+            }
+
+            // Create new account
+            users[username] = { password: password, email: email };
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            showSuccess('✅ Account created successfully! Redirecting to login...');
+            document.getElementById('signupForm').reset();
+            
+            // Redirect to login after 2 seconds
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
